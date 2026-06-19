@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华体会 · 信息卡片索引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f2f2;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1f2a3a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* --- 主视觉卡片 (hero) --- */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e8ecf0;
+      padding: 2.8rem 2rem 2.4rem;
+      margin-bottom: 2rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .hero-card h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #161f2c;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      color: #556575;
+      font-size: 1rem;
+      max-width: 640px;
+      border-left: 4px solid #a0b3c9;
+      padding-left: 1rem;
+      margin: 1rem 0 0.8rem 0;
+    }
+
+    /* --- 卡片网格 --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #dfe5eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.6rem 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #c0cddb;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #1a283a;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .card h2 span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #a7b9ce;
+      border-radius: 12px;
+      margin-right: 10px;
+    }
+
+    .card p {
+      color: #334455;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.6rem;
+    }
+
+    .card li {
+      font-size: 0.9rem;
+      color: #2a3b4e;
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .card li::before {
+      content: "—";
+      color: #98aabc;
+      margin-right: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eaedf2;
+      color: #2d4056;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.2rem;
+      border: 1px solid #d5dee8;
+    }
+
+    /* --- 自然链接段落 --- */
+    .link-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #dfe5eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      padding: 2rem 2rem 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .link-card h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1b2a3c;
+      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .link-card p {
+      color: #314151;
+      font-size: 0.96rem;
+      margin-bottom: 0.9rem;
+      max-width: 780px;
+    }
+
+    .link-card a {
+      color: #1d5c8e;
+      text-decoration: none;
+      border-bottom: 1px solid #b6cbd9;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .link-card a:hover {
+      color: #0e3b5e;
+      border-bottom-color: #1d5c8e;
+    }
+
+    .inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.2rem;
+      margin-top: 0.6rem;
+    }
+
+    .inline-list span {
+      color: #435567;
+      font-size: 0.9rem;
+    }
+
+    .inline-list span::before {
+      content: "·";
+      color: #8da2b5;
+      margin-right: 0.5rem;
+    }
+
+    /* --- FAQ 摘要卡片 --- */
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e2e9f0;
+      padding: 1.8rem 2rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .faq-mini h4 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #1b293b;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #1e3148;
+      font-size: 0.96rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-a {
+      color: #4a5b6e;
+      font-size: 0.9rem;
+    }
+
+    /* --- 适读性微调 --- */
+    .muted-label {
+      color: #697b8d;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      margin-top: 0.2rem;
+    }
+
+    /* --- 响应式 --- */
+    @media (max-width: 700px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .hero-card h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.2rem;
+      }
+
+      .card {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .link-card,
+      .faq-mini {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 1rem 0.6rem;
+      }
+
+      .hero-card h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+      <h1>华体会 · 资料整理与索引</h1>
+      <div class="hero-sub">
+        从信息梳理的角度，将分散的内容进行归类、标注与结构化呈现。
+        不追求即时热点，更关注长期可被检索的内容形态。
+      </div>
+      <div style="margin-top: 0.8rem;">
+        <span class="tag">信息卡片</span>
+        <span class="tag">索引结构</span>
+        <span class="tag">用途场景</span>
+        <span class="tag">轻量归档</span>
+      </div>
+    </div>
+
+    <!-- 双栏卡片：用途卡片 + 适合人群 -->
+    <div class="card-grid">
+      <!-- 用途卡片 -->
+      <div class="card">
+        <h2><span></span>常见用途参考</h2>
+        <p>以下为整理过程中频次较高的几个方向，可作为内容索引的起点。</p>
+        <ul>
+          <li>活动信息与日程整合</li>
+          <li>内容归档与分类标签</li>
+          <li>参与方式的快速说明</li>
+          <li>非正式记录与片段引用</li>
+          <li>关注更新节奏与来源</li>
+        </ul>
+        <div style="margin-top: 0.8rem; font-size: 0.85rem; color: #607080;">
+          <span>上述条目仅为归纳，不构成详细指南。</span>
+        </div>
+      </div>
+
+      <!-- 适合人群卡片 -->
+      <div class="card">
+        <h2><span></span>适合什么样的人</h2>
+        <p>这个索引页面更适合以下类型的浏览者（基于常见情况归纳）：</p>
+        <ul>
+          <li>希望快速了解大致框架的新读者</li>
+          <li>偏好轻量级卡片而非长篇文档</li>
+          <li>有资料收集习惯，用作备忘</li>
+          <li>需要将内容推荐给他人时作为入口</li>
+          <li>对信息结构敏感，喜欢分类视角</li>
+        </ul>
+        <div style="margin-top: 0.8rem; background: #f4f7fb; border-radius: 40px; padding: 0.3rem 0.8rem; display: inline-block; font-size: 0.8rem; color: #3f556a;">
+          以上均为一般性建议，按需参考。
+        </div>
+      </div>
+    </div>
+
+    <!-- 自然链接段落 -->
+    <div class="link-card">
+      <h3>关于信息来源与索引入口</h3>
+      <p>
+        在整理与 <a href="https://web-portal-hth.com.cn">华体会</a> 相关的内容时，我们采用了一种卡片式的归纳方式，
+        希望将零散的信息片段转变为可翻阅、可对照的结构化索引。这种方法并不追求全面覆盖，而是提供一个相对中性的梳理样本。
+        如果你对某个方向感兴趣，可以利用已有的标签或分类进行延伸浏览。
+      </p>
+      <p>
+        整个索引基于公开可浏览的页面内容展开，以自然语言和简单分类为主，适合作为初次接触或二次查阅时的辅助工具。
+        链接指向原始信息源，<a href="https://web-portal-hth.com.cn">华体会</a> 本身保持独立运营与更新节奏，
+        本页面仅从资料整理角度进行关联说明，不代替官方渠道。
+      </p>
+      <div class="inline-list">
+        <span>卡片索引仅作参考</span>
+        <span>分类逻辑可能随时间调整</span>
+        <span>建议以源页面为准</span>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要卡片 -->
+    <div class="faq-mini">
+      <h4>常见问题摘要（基于整理经验）</h4>
+      <div class="faq-item">
+        <div class="faq-q">这些卡片能覆盖所有内容吗？</div>
+        <div class="faq-a">不能。卡片侧重常见场景与典型用途，不代表完整列表。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">为什么不做成表格或者数据库？</div>
+        <div class="faq-a">卡片形式更适合快速浏览，降低阅读负担，同时保持索引的基本结构。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">内容更新频率如何？</div>
+        <div class="faq-a">不定期根据信息源变动做增量调整，不做定时更新承诺。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">这个索引页面本身是官方内容吗？</div>
+        <div class="faq-a">不是。它属于独立的资料整理页面，仅引用公开信息与分类方式。</div>
+      </div>
+      <div style="margin-top: 0.8rem; color: #60788c; font-size: 0.8rem; border-top: 1px solid #e4eaf1; padding-top: 0.8rem;">
+        FAQ 内容基于常见询问整理，非官方回答。
+      </div>
+    </div>
+
+    <!-- 很克制的脚注 -->
+    <div style="text-align: center; font-size: 0.75rem; color: #8195a6; padding: 1.5rem 0 0.4rem; border-top: 1px solid #dbe1e8; margin-top: 0.6rem;">
+      信息卡片 · 资料整理视角 · 非官方索引页
+    </div>
+  </div>
+</body>
+</html>
