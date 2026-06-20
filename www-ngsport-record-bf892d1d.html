@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG体育 · 信息索引专题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            line-height: 1.7;
+            color: #1f1f1f;
+            background-color: #f6f4f0;
+        }
+
+        /* ===== 深色头图 ===== */
+        .hero {
+            background: linear-gradient(145deg, #16181c 0%, #2b2f36 100%);
+            color: #e7e9ed;
+            padding: 4rem 1.5rem 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(200, 180, 130, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            color: #e2c992;
+        }
+
+        .hero .subtitle {
+            margin-top: 0.8rem;
+            font-size: 1.05rem;
+            color: #b0b6c1;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 1.8rem;
+            padding: 0.3rem 1rem;
+            border: 1px solid #5f6470;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: #c8ccd4;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(2px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== 浅色正文区 ===== */
+        .content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 2.8rem 1.5rem 3rem;
+            background-color: #f6f4f0;
+        }
+
+        .section {
+            margin-bottom: 2.6rem;
+        }
+
+        .section:last-of-type {
+            margin-bottom: 1.8rem;
+        }
+
+        .section h2 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            border-left: 4px solid #b28d5c;
+            padding-left: 0.9rem;
+            margin-bottom: 1rem;
+            color: #2c2f35;
+        }
+
+        .section p {
+            margin-bottom: 1.2rem;
+            color: #3a3d45;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 强调色链接 */
+        a {
+            color: #9f7b4a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        a:hover {
+            color: #7b5d35;
+            border-bottom-color: #b28d5c;
+        }
+
+        /* 卡片样式的引用块 */
+        .insight-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.4rem 0 1.8rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e6e2da;
+        }
+
+        .insight-card p {
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .insight-card .tag {
+            display: inline-block;
+            background: #ebe6dc;
+            color: #4e4539;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-right: 0.3rem;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            margin-top: 2.2rem;
+            padding: 1.2rem 1.8rem;
+            background: #edeae4;
+            border-radius: 14px;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            color: #2f323a;
+            cursor: pointer;
+            padding: 0.2rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini summary::before {
+            content: '▸';
+            display: inline-block;
+            font-size: 1.2rem;
+            color: #b28d5c;
+            transition: transform 0.2s;
+        }
+
+        .faq-mini[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-mini .faq-answer {
+            padding: 0.8rem 0 0.2rem 1.2rem;
+            border-left: 2px solid #d6cec0;
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+            color: #494e58;
+        }
+
+        /* ===== 页尾 ===== */
+        .page-footer {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 2.8rem;
+            border-top: 1px solid #dcd6cc;
+            text-align: center;
+            color: #6b6f79;
+            font-size: 0.9rem;
+            background-color: #f6f4f0;
+        }
+
+        .page-footer .footnote {
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            color: #959a9e;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 500px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero {
+                padding: 3rem 1rem 2.5rem;
+            }
+            .content {
+                padding: 2rem 1rem 2rem;
+            }
+            .insight-card {
+                padding: 1rem 1.2rem;
+            }
+            .faq-mini {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>资料整理 · <strong>NG体育</strong></h1>
+        <p class="subtitle">从信息索引出发，梳理平台结构与内容脉络</p>
+        <span class="badge">专题 · 辑录</span>
+    </header>
+
+    <!-- 正文区 -->
+    <main class="content">
+
+        <!-- 背景说明 -->
+        <section class="section">
+            <h2>为何要做这份索引</h2>
+            <p>
+                信息越丰富，检索越需要方向。面对一个包含赛事、资讯、社区等多重模块的平台，如果没有清晰的索引框架，
+                很容易在页面之间反复跳转而找不到重点。<a href="https://www-ngsport.com">NG体育</a> 本身积累了大量内容，
+                从赛事数据到用户讨论，几乎每周都有更新。作为日常使用者，我想把散落在各处的结构梳理出来，
+                方便自己，也方便其他对资料整理感兴趣的人。
+            </p>
+            <p>
+                这个页面的定位不是官方介绍，而是一份基于浏览和笔记的索引笔记。我会尽量保持客观，
+                把主要版块、常见入口和内容特征记录下来。
+            </p>
+        </section>
+
+        <!-- 三段自然介绍 · 特点·场景·整理逻辑 -->
+        <section class="section">
+            <h2>平台内容的三层结构</h2>
+            <p>
+                从使用习惯来看，<a href="https://www-ngsport.com">NG体育</a> 的内容大致可以分成三层。
+                第一层是即时更新的赛事动态与比分，这部分刷新最快，也是用户最常打开的页面。
+                第二层是围绕赛事产生的图文分析和数据统计，通常由编辑或资深用户发布，适合深度阅读。
+                第三层则是社区互动，包括讨论区、个人主页和收藏夹，信息更碎片，但有时能找到不错的赛后复盘。
+            </p>
+            <p>
+                这种分层并不是官方定义，只是我自己的归类方式。好处是当你想找某一类信息时，可以按层去定位，
+                而不是在所有页面里乱翻。
+            </p>
+
+            <!-- 卡片：强调内容特征 -->
+            <div class="insight-card">
+                <p><span class="tag">索引</span><span class="tag">分层</span> 三层之间没有严格壁垒，比如一条动态可以同时出现在第一层和第二层，但分层的视角能帮你更快判断信息密度。</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>资料整理中的常见场景</h2>
+            <p>
+                我身边不少朋友会把 <a href="https://www-ngsport.com">NG体育</a> 当作信息中继站：先看首页的赛程概览，
+                然后顺着链接进入具体页面积累数据。也有人习惯打开社区板块，把有价值的讨论帖收藏起来，隔一段时间再整理。
+                我自己更偏向在笔记软件里建立链接清单，把每个页面的核心内容用一两句话概括，这样即使平台界面调整，
+                也能快速回忆起当初的记录脉络。
+            </p>
+            <p>
+                当然也有人完全不做整理，每次都用搜索框当场查找。两种方式没有高下之分，纯粹是个人习惯。
+                但如果你想建立自己的信息档案，那么先从首页的结构入手是个不错的起点。
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>保持索引的轻量</h2>
+            <p>
+                这次整理的原则是「够用就好」。我不打算做成大型百科，而是聚焦于那些真正在浏览中反复出现的模块。
+                <a href="https://www-ngsport.com">NG体育</a> 的侧边栏、顶部导航、以及底部链接区都藏着不少入口，
+                我建议先从这些固定区域开始记录，等熟悉之后再扩展到动态推荐和用户生成内容。
+                索引越轻，越容易坚持更新。
+            </p>
+        </section>
+
+        <!-- FAQ 摘要 -->
+        <details class="faq-mini">
+            <summary>索引过程中遇到的几个小问题</summary>
+            <div class="faq-answer">
+                <p><strong>Q：平台结构会频繁变化吗？</strong><br>部分推荐位和活动入口会随赛事周期调整，但主要导航保持稳定，影响不大。</p>
+                <p style="margin-top: 0.5rem;"><strong>Q：需要保存截图吗？</strong><br>建议以文字链接和简短描述为主，截图可作为辅助，但不要依赖单一视觉记录。</p>
+            </div>
+        </details>
+
+    </main>
+
+    <!-- 页尾访问提示 -->
+    <footer class="page-footer">
+        <p>当前专题基于个人笔记整理 · 持续更新</p>
+        <p class="footnote">信息来源：<a href="https://www-ngsport.com">NG体育</a> 公开页面 · 2025</p>
+    </footer>
+
+</body>
+</html>
