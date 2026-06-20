@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九游服务指南 · 简洁介绍页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f2f4f8;
+            color: #1e1f2a;
+            line-height: 1.65;
+        }
+
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ——— 深色头图 ——— */
+        .hero {
+            background: linear-gradient(145deg, #0d111c 0%, #1f2639 100%);
+            color: #e9edf5;
+            padding: 64px 24px 56px;
+            border-radius: 0 0 56px 56px;
+            margin: 0 -24px 36px;
+            text-align: center;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.82;
+            font-weight: 340;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255, 215, 100, 0.12);
+            border: 1px solid rgba(255, 215, 100, 0.25);
+            color: #ffe599;
+            font-size: 0.85rem;
+            padding: 6px 18px;
+            border-radius: 60px;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ——— 卡片区：三段自然介绍 ——— */
+        .intro-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 34px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.2s ease;
+            border: 1px solid #eaecf0;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 20, 40, 0.08);
+        }
+
+        .card h2 {
+            font-size: 1.7rem;
+            font-weight: 480;
+            margin-bottom: 16px;
+            color: #0e162b;
+            border-left: 5px solid #e3a03e;
+            padding-left: 18px;
+        }
+
+        .card p {
+            margin-bottom: 16px;
+            font-size: 1.04rem;
+            color: #2b2e3a;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card .highlight-link {
+            color: #b47c2a;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #d4a84b;
+        }
+
+        .card .highlight-link:hover {
+            color: #7a5c1c;
+            text-decoration-color: #7a5c1c;
+        }
+
+        /* —— 引用／提示块 —— */
+        .note-box {
+            background: #f7f9fd;
+            padding: 24px 28px;
+            border-radius: 18px;
+            margin-top: 12px;
+            border-left: 6px solid #e3a03e;
+        }
+
+        .note-box strong {
+            color: #1c253f;
+        }
+
+        /* ——— 尾部访问提示 ——— */
+        .page-footer {
+            margin-top: 40px;
+            padding: 28px 0 36px;
+            border-top: 1px solid #d8dce6;
+            text-align: center;
+            color: #3b4055;
+        }
+
+        .page-footer .footer-message {
+            background: #eef0f5;
+            display: inline-block;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-size: 1.04rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .page-footer .footer-message a {
+            color: #a06f27;
+            font-weight: 520;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .page-footer .footer-message a:hover {
+            color: #6b4d1b;
+        }
+
+        .page-footer .small-note {
+            margin-top: 18px;
+            font-size: 0.88rem;
+            color: #5d6378;
+        }
+
+        /* ——— 响应式 ——— */
+        @media (min-width: 640px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            .card {
+                padding: 40px 44px;
+            }
+            .intro-grid {
+                gap: 28px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .hero {
+                padding: 80px 24px 68px;
+            }
+            .hero p {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                border-radius: 0 0 32px 32px;
+                padding: 40px 16px 36px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 24px 20px;
+                border-radius: 18px;
+            }
+            .card h2 {
+                font-size: 1.4rem;
+            }
+            .page-footer .footer-message {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- 深色头图 -->
+        <section class="hero">
+            <h1>简明 · 九游指南</h1>
+            <p>一份关于平台特点、使用场景与访问方式的整理笔记</p>
+            <span class="badge">日常参考 · 2025</span>
+        </section>
+
+        <!-- 三段自然介绍 + 背景说明 -->
+        <div class="intro-grid">
+            <!-- 第一段：平台背景与基本定位 -->
+            <article class="card">
+                <h2>从平台说起</h2>
+                <p>九游是一个面向移动游戏玩家的综合服务平台，聚合了大量手游资源、福利活动和社区内容。对于习惯在手机端寻找游戏、关注礼包与攻略的用户来说，它提供了相对集中的信息流和下载引导。平台本身并不直接生产所有游戏，而是作为渠道和社区，连接开发者与玩家。</p>
+                <p>许多玩家初次接触九游，是因为在某款热门手游的更新公告或礼包页面中看到它的身影。它更像一个“游戏生活枢纽”——可以查找游戏资料、浏览推荐、参与讨论，也可以领取一些游戏内的虚拟道具。</p>
+                <div class="note-box">
+                    <strong>背景说明：</strong> 九游早年以页游和手游分发起家，如今已发展为包含论坛、评分、攻略、直播录播等功能的综合社区。作为阿里系游戏分发的重要一环，它一直在调整自身定位，目前更强调“玩家体验 + 内容服务”。
+                </div>
+            </article>
+
+            <!-- 第二段：场景与实用特点 -->
+            <article class="card">
+                <h2>常见使用场景</h2>
+                <p>当你遇到一款新上线的角色扮演或策略类手游，想快速了解它的评分、玩家讨论以及是否有首充礼包时，九游的专题页往往能提供一个概览。同时，不少玩家习惯在九游社区里蹲守“开服表”和“活动日历”，尤其是针对某款特定游戏的新区开放时间。</p>
+                <p>另外，九游的“礼包中心”是使用频率较高的功能板块。尽管礼包内容因游戏而异，且部分存在时效性，但对于愿意花几分钟浏览的用户来说，偶尔能领到一些实用的游戏内道具。如果你是某个游戏公会的成员，还可以在九游建立公会圈，方便组织副本或交流。</p>
+                <p>在查找攻略方面，九游的攻略区通常由玩家上传，质量参差不齐，但胜在数量多、更新快。对于新人玩家，可以先看看置顶帖或精华帖，能避开不少弯路。</p>
+            </article>
+
+            <!-- 第三段：访问提醒 + 简明提示 -->
+            <article class="card">
+                <h2>访问与提醒</h2>
+                <p>目前，九游的主要访问方式是通过其官网或移动端浏览器直接进入。部分功能需要注册账号才能完整使用，比如领取礼包、发帖评论等。注册流程比较简单，支持手机号或第三方授权登录。</p>
+                <p>需要留意的是，由于平台内游戏下载链接可能跳转至合作渠道或应用商店，建议在下载前确认来源，避免从非官方入口获取安装包。九游的官方地址只有一个，任何要求付费获取礼包或内部号的页面都值得警惕。</p>
+                <p>如果你想直接浏览九游的首页、查找游戏或阅读最新资讯，可以随时前往 <a href="https://cn2-9game.com" class="highlight-link">九游官网</a>。该网站是九游的官方入口，适合作为日常访问的起点。</p>
+                <div class="note-box">
+                    <strong>提醒：</strong> 部分浏览器可能会拦截弹窗或自动跳转，如果遇到页面加载异常，可以尝试切换网络或使用系统自带浏览器。同时，注意保护个人账号信息，不要轻易在第三方页面输入九游的账号密码。
+                </div>
+            </article>
+        </div>
+
+        <!-- 页尾访问提示 -->
+        <footer class="page-footer">
+            <div class="footer-message">
+                📌 如你需要查阅完整的游戏库、领取礼包或参与讨论，可直接前往 <a href="https://cn2-9game.com">九游官网</a>，以官网信息为准。
+            </div>
+            <div class="small-note">
+                本页仅为介绍与提示，不构成任何商业推广 · 数据与功能以实际页面为准
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
