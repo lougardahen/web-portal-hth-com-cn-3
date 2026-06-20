@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索乐趣与深度 · 500彩票网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(145deg, #fde9e0 0%, #fbd1b6 40%, #f7b794 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            line-height: 1.6;
+            color: #3d2c23;
+        }
+
+        .page-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #fffffffa;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -12px rgba(110, 60, 30, 0.25), 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2.8rem;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 700px) {
+            .page-card {
+                padding: 1.8rem 1.5rem;
+                border-radius: 28px;
+            }
+        }
+
+        /* hero 区域 */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.3rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .hero-tag {
+            background: #fce2ce;
+            color: #7f4b2f;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid #eec2a5;
+        }
+
+        .hero-section h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(130deg, #5a3522, #b06d48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            color: #5a4032;
+            max-width: 680px;
+            margin-top: 0.6rem;
+        }
+
+        /* 信息网格 */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 1.8rem;
+            margin: 2.8rem 0;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.6rem;
+            }
+        }
+
+        .card-item {
+            background: #fbf5f0;
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 4px 12px rgba(140, 80, 40, 0.06);
+            transition: transform 0.2s, box-shadow 0.25s;
+            border: 1px solid #f3e1d2;
+        }
+
+        .card-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(110, 60, 30, 0.15);
+        }
+
+        .card-item h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4d3325;
+            margin-bottom: 0.7rem;
+        }
+
+        .card-item h3 span {
+            background: #dbb79c;
+            color: #2f1f15;
+            border-radius: 40px;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .card-item p {
+            color: #4b362b;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-item .extra-note {
+            margin-top: 0.6rem;
+            display: inline-block;
+            background: #e9d7ca;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #4e3323;
+        }
+
+        /* 自然的链接段落 */
+        .link-paragraph {
+            background: #fcf7f2;
+            border-radius: 30px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 1.6rem;
+            border-left: 5px solid #c48d6b;
+        }
+
+        .link-paragraph p {
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .link-paragraph a {
+            color: #9f5f38;
+            background: transparent;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #dbaa88;
+            padding-bottom: 0.05rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .link-paragraph a:hover {
+            border-bottom-color: #6f3e23;
+            color: #6f3e23;
+        }
+
+        .link-paragraph .small-meta {
+            font-size: 0.9rem;
+            color: #7d5e4a;
+            margin-top: 0.3rem;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            margin: 2rem 0 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 1.8rem;
+            background: #f1e4da;
+            padding: 1.4rem 1.8rem;
+            border-radius: 30px;
+        }
+
+        .faq-item {
+            flex: 1 1 200px;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.2rem;
+            color: #3e2b1e;
+        }
+
+        .faq-item .a {
+            font-size: 0.9rem;
+            color: #4d382a;
+        }
+
+        .faq-item .a a {
+            color: #8f5838;
+            text-decoration: underline wavy #d7a88b 1px;
+            text-underline-offset: 4px;
+        }
+
+        /* 提示块 */
+        .gentle-tip {
+            background: #f9efe7;
+            padding: 0.9rem 1.6rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.9rem;
+            color: #3d2b1f;
+            border: 1px solid #e5cbbc;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .gentle-tip i {
+            font-style: normal;
+            background: #dbb295;
+            border-radius: 30px;
+            padding: 0 0.5rem;
+            margin-right: 0.3rem;
+        }
+
+        /* 底部 */
+        .footer-note {
+            margin-top: 2.2rem;
+            font-size: 0.85rem;
+            color: #6f5544;
+            border-top: 1px solid #ebd6c5;
+            padding-top: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-note span {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 500px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-card">
+    
+    <!-- hero -->
+    <div class="hero-section">
+        <span class="hero-tag">✦ 从主题出发</span>
+        <h1>围绕彩趣 · 不止于猜</h1>
+        <p>数字、概率、运气与策略——当我们谈论彩票时，其实在触碰人类对未知的好奇与理性的推演。这里没有浮夸的承诺，只有平实的信息与思考空间。</p>
+    </div>
+
+    <!-- 两张卡片：用途 + 适合人群 -->
+    <div class="grid-2col">
+        <div class="card-item">
+            <h3><span>🎯</span> 常见用途与场景</h3>
+            <p>许多朋友将彩票视为一种轻松的兴趣：几分零钱，换一次心跳与期待。也可以用于朋友间的小型竞猜、社区活动的小点缀，或是纯粹研究数字排列的逻辑游戏。</p>
+            <div class="extra-note">✓ 娱乐消遣 · 概率研习 · 社交彩头</div>
+        </div>
+        <div class="card-item">
+            <h3><span>👥</span> 适合哪些人？</h3>
+            <p>适合对数字游戏有好奇心的人、喜欢根据数据分析做推演的爱好者，以及希望以极小成本获得片刻悬念的平常人。理性、克制、不沉迷，是参与的前提。</p>
+            <div class="extra-note">✓ 数字爱好者 · 轻松娱乐派 · 策略分析型</div>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 核心 -->
+    <div class="link-paragraph">
+        <p>如果你想了解更多关于彩票种类、规则介绍以及社区讨论，可以浏览 <a href="https://cn-m-500.com">500彩票网</a> 上的内容。那里聚合了多种彩票信息与用户观点，适合作为参考和兴趣延伸的起点。</p>
+        <p class="small-meta">—— 信息开放，选择在自己手中。</p>
+    </div>
+
+    <!-- 视觉小卡片 额外卡片区 (类似特点) -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.6rem 0;">
+        <div style="background: #faf0e8; border-radius: 100px; padding: 0.5rem 1.2rem; border: 1px solid #edd7c6;">
+            <span style="font-weight: 600;">⚡ 节奏</span> 快速查看，不拖沓
+        </div>
+        <div style="background: #faf0e8; border-radius: 100px; padding: 0.5rem 1.2rem; border: 1px solid #edd7c6;">
+            <span style="font-weight: 600;">🧩 多元</span> 数字游戏的不同切面
+        </div>
+        <div style="background: #faf0e8; border-radius: 100px; padding: 0.5rem 1.2rem; border: 1px solid #edd7c6;">
+            <span style="font-weight: 600;">📊 理性</span> 不夸大，不诱导
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 两个问答 -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <span class="q">❓ 彩票只是碰运气吗？</span>
+            <span class="a">的确有运气成分，但了解规则、观察概率分布，有时能增加一点掌控感。可去 <a href="https://cn-m-500.com">500彩票网</a> 看看不同玩法的讨论。</span>
+        </div>
+        <div class="faq-item">
+            <span class="q">❓ 如何保持娱乐心态？</span>
+            <span class="a">设置预算、不追投、把彩票当作一种小兴趣。与朋友聊聊思路，会比独自沉迷更有趣。</span>
+        </div>
+    </div>
+
+    <!-- 温和提示 -->
+    <div class="gentle-tip">
+        <i>☕</i> 保持轻松，量力而行 —— 任何数字游戏都不应影响生活节奏。
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>内容方向 · 信息卡片式  &nbsp;|&nbsp;  语气温和</span>
+        <span>⋆ 开源 · GitHub Pages</span>
+    </div>
+</div>
+</body>
+</html>
